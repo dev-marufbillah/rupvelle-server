@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f8f5ef;
+  --color-maroon: #4a1428;
+  --color-gold: #c6a15b;
+  --color-beige: #e8ded0;
+  --color-charcoal: #252321;
+  --color-white: #ffffff;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-manrope), ui-sans-system, system-ui, sans-serif;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+  .font-display {
+    font-family: var(--font-cormorant), "Playfair Display", Georgia, serif;
+  }
+}
