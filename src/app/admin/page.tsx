@@ -1,17 +1,25 @@
+import type { Metadata } from "next";
+import AdminShell from "@/components/admin/AdminShell";
+import { LangProvider } from "@/components/admin/lang";
+import { ToastProvider } from "@/components/admin/ui";
+
+export const metadata: Metadata = {
+  title: "RUPVELLE — Admin",
+  description:
+    "RUPVELLE enterprise admin: dashboard, products, orders, customers, inventory, marketing, content, reports, staff and settings — one secure login.",
+};
+
+/**
+ * RUPVELLE server admin panel (separate website).
+ * All data flows through /api/admin/* → MongoDB with server-side
+ * RBAC, pricing and stock validation. No fake data is seeded.
+ */
 export default function AdminPage() {
   return (
-    <main className="min-h-screen bg-ivory px-6 py-24 text-charcoal">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="font-display text-4xl font-medium text-maroon">
-          Admin Dashboard
-        </h1>
-        <p className="mt-4 leading-relaxed text-charcoal/70">
-          Phase 5-এ এখানে Protected Admin Dashboard আসবে (Admin Login,
-          Role-Based Access, Audit Log সহ)। Phase 1-এ এই রুটটি শুধু
-          জায়গা ধরে রাখার জন্য আছে — কোনো Dashboard Data বা ভুয়া সংখ্যা
-          এখানে দেখানো হচ্ছে না।
-        </p>
-      </div>
-    </main>
+    <LangProvider>
+      <ToastProvider>
+        <AdminShell />
+      </ToastProvider>
+    </LangProvider>
   );
 }
